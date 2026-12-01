@@ -1,0 +1,47 @@
+.whatsapp-button {
+  position: fixed;
+  // Misma altura que el indicador de scroll del Hero (bottom: 120px) y
+  // corrido hacia la izquierda de él (right: 48px).
+  right: 112px;
+  bottom: 120px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: #20bd5a;
+    transform: scale(1.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  &__icon {
+    display: block;
+    width: 55%;
+    height: 55%;
+  }
+
+  @media (max-width: 640px) {
+    right: 24px;
+    bottom: 32px;
+    width: 56px;
+    height: 56px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
