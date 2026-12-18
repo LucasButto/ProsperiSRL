@@ -1,24 +1,58 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="/assets/Logos/prosperi-isologo.webp"
-    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Tema antes de pintar (sin flash): elección guardada > sistema > oscuro. -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        var t = "dark";
+        try {
+          var s = localStorage.getItem("prosperi-theme");
+          if (s === "light" || s === "dark") t = s;
+          else if (window.matchMedia("(prefers-color-scheme: light)").matches) t = "light";
+        } catch (e) {}
+        d.setAttribute("data-theme", t);
+        d.style.colorScheme = t;
+      })();
+    </script>
+    <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFF6E9" media="(prefers-color-scheme: light)" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon-192x192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500&family=Manrope:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
+
     <title>PROSPERI — Construcción de alto estándar</title>
     <meta
       name="description"
       content="PROSPERI. Construcción residencial, comercial y remodelaciones de alto estándar en Rosario y Santa Fe."
     />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="PROSPERI" />
+    <meta property="og:title" content="PROSPERI — Soluciones constructivas" />
+    <meta
+      property="og:description"
+      content="Construcción residencial, comercial y remodelaciones de alto estándar en Rosario y Santa Fe."
+    />
+    <meta property="og:url" content="https://prosperisrl.com/" />
+    <meta property="og:image" content="https://prosperisrl.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PROSPERI — soluciones constructivas" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://prosperisrl.com/og-image.jpg" />
   </head>
   <body>
     <div id="root"></div>

@@ -37,7 +37,6 @@ function ProjectsSection() {
       <div className="projects__container">
         <div className="projects__header">
           <div className="projects__title-block">
-            <span className="kicker">Trabajo seleccionado</span>
             <h2 className="projects__title">Proyectos</h2>
           </div>
 

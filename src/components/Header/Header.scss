@@ -4,16 +4,26 @@
   left: 0;
   right: 0;
   z-index: 50;
-  background: rgba(19, 18, 17, 0.7);
+  background: var(--header-bg);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+
+  // Sobre la foto del hero: vidrio oscuro más liviano y logo crema (la clase
+  // .theme-dark que agrega Header.tsx ya cambia los tokens de esta superficie).
+  &--on-photo {
+    background: var(--header-bg-photo);
+    border-bottom-color: transparent;
+  }
 
   &__inner {
     max-width: var(--max-width-7xl);
     margin: 0 auto;
     padding: 0 24px;
-    height: 76px;
+    height: var(--header-height);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -37,13 +47,21 @@
   }
 
   &__logo {
-    height: 22px;
+    height: 26px;
     width: auto;
-    display: block;
-    filter: drop-shadow(2px 4px 6px black);
 
     @media (min-width: 768px) {
-      height: 26px;
+      height: 32px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    @media (min-width: 768px) {
+      gap: 40px;
     }
   }
 
@@ -74,8 +92,8 @@
       left: 0;
       right: 100%;
       bottom: 0;
-      height: 1px;
-      background: var(--accent);
+      height: 2px;
+      background: var(--accent-strong);
       transition: right 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -90,11 +108,15 @@
 
   &__menu-toggle {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
     background: none;
     border: none;
     cursor: pointer;
-    padding: 8px;
-    margin: -8px;
+    padding: 0;
+    margin-right: -10px;
 
     @media (min-width: 768px) {
       display: none;
@@ -141,12 +163,12 @@
 
   &__mobile-menu {
     position: fixed;
-    top: 76px;
+    top: var(--header-height);
     left: 0;
     right: 0;
     z-index: 50;
-    height: calc(100vh - 76px);
-    height: calc(100dvh - 76px);
+    height: calc(100vh - var(--header-height));
+    height: calc(100dvh - var(--header-height));
     background: var(--bg-transparent);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
@@ -168,8 +190,10 @@
     border: none;
     border-top: 1px solid var(--border);
     padding: 22px 0;
-    font-family: var(--font-serif);
-    font-size: 40px;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 36px;
+    letter-spacing: -0.02em;
     color: var(--text);
     cursor: pointer;
 

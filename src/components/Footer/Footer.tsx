@@ -4,7 +4,25 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="footer__inner">
-        <span className="footer__brand">Prosperi</span>
+        <span className="footer__brand">
+          <span className="logo-swap">
+            <img
+              src="/assets/Logos/prosperi-iso-color-light.webp"
+              alt=""
+              width={72}
+              height={96}
+              className="footer__iso logo-on-dark"
+            />
+            <img
+              src="/assets/Logos/prosperi-iso-color-dark.webp"
+              alt=""
+              width={72}
+              height={96}
+              className="footer__iso logo-on-light"
+            />
+          </span>
+          Prosperi
+        </span>
         <div className="footer__meta">
           <span className="footer__legal">
             © {new Date().getFullYear()} — Construcción de alto estándar,

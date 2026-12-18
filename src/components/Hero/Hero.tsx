@@ -7,8 +7,9 @@ import "./Hero.scss";
 function Hero() {
   const [loaded, setLoaded] = useState(false);
 
+  // El hero va sobre foto oscura en ambos temas: .theme-dark fija sus tokens.
   return (
-    <section id="home" className="hero">
+    <section id="home" className="hero theme-dark">
       <div className="hero__backdrop">
         <div className="hero__backdrop-media">
           <div
@@ -33,25 +34,28 @@ function Hero() {
       </div>
 
       <div className="hero__content">
-        <motion.span
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="kicker hero__kicker"
-        >
-          Construcción residencial y comercial — Rosario
-        </motion.span>
-
-        <motion.img
-          src="/assets/Logos/prosperi-logo.webp"
-          alt="PROSPERI"
-          width={674}
-          height={100}
+        <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-          className="hero__logo"
-        />
+          className="hero__logo-wrap"
+        >
+          <picture>
+            <source
+              media="(max-width: 639px)"
+              srcSet="/assets/Logos/prosperi-sc-vertical-color-light.webp"
+              width={720}
+              height={346}
+            />
+            <img
+              src="/assets/Logos/prosperi-sc-horizontal-color-light.webp"
+              alt="PROSPERI — soluciones constructivas"
+              width={1240}
+              height={240}
+              className="hero__logo"
+            />
+          </picture>
+        </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
@@ -59,7 +63,7 @@ function Hero() {
           transition={{ duration: 0.8, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
           className="hero__headline"
         >
-          Cada obra, un <em>estándar</em> propio.
+          Cada obra, un <em className="accent-word">estándar</em> propio.
         </motion.h1>
 
         <motion.div
@@ -69,11 +73,11 @@ function Hero() {
           className="hero__cta-wrap"
         >
           <button
-            className="hero__cta"
+            className="btn-primary hero__cta"
             onClick={() => scrollToSection("proyectos")}
           >
             Ver proyectos
-            <span className="hero__cta-arrow">→</span>
+            <span className="btn-primary__arrow" aria-hidden="true">→</span>
           </button>
         </motion.div>
       </div>

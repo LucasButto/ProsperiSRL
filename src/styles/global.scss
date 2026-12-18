@@ -1,31 +1,139 @@
+/* ==========================================================================
+   Tokens
+   Todo color de la UI sale de estas variables. Los componentes no usan hex
+   sueltos (salvo el verde oficial de WhatsApp).
+   ========================================================================== */
+
+// Tema oscuro. También se aplica, vía `.theme-dark`, a superficies que son
+// oscuras en ambos temas (hero sobre foto, galería, header sobre el hero).
+@mixin dark-tokens {
+  --bg: #121110;
+  --bg-elevated: #1b1916;
+  --bg-soft: #24211d;
+  --bg-transparent: #121110eb;
+  --header-bg: #121110b8;
+
+  --border: #fff6e917;
+  --border-strong: #fff6e92e;
+
+  --text: var(--brand-crema);
+  --text-muted: #a89f92; /* 7.2:1 */
+  --text-subtle: #8a8174; /* 4.9:1 — labels chicos, footer */
+  --text-faint: #6e665b; /* 3.3:1 — solo decorativo */
+
+  --accent: var(--brand-ocre); /* 7.2:1 — apto texto */
+  --accent-strong: var(--brand-terracota); /* rellenos / UI, no texto chico */
+  --accent-strong-hover: #9a4720;
+  --accent-soft: #d6923324;
+  --on-accent-strong: var(--brand-crema); /* 4.6:1 */
+
+  // Color "de detalle" (marcadores, contador de la galería).
+  --detail: var(--brand-ocre);
+
+  --shadow-float: 0 8px 22px #00000073;
+
+  // Qué variante de logo se muestra en esta superficie.
+  --show-on-dark: 1;
+  --show-on-light: 0;
+
+  color-scheme: dark;
+}
+
+@mixin light-tokens {
+  --bg: var(--brand-crema);
+  --bg-elevated: #fffbf5;
+  --bg-soft: #f5e9d8;
+  --bg-transparent: #fff6e9eb;
+  --header-bg: #fff6e9d1;
+
+  --border: #1a171414;
+  --border-strong: #1a171429;
+
+  --text: #1a1714; /* 16.7:1 */
+  --text-muted: #6b6257; /* 5.6:1 */
+  --text-subtle: #756c60; /* 4.8:1 — labels chicos, footer */
+  --text-faint: #8a8174; /* 3.6:1 — solo decorativo / texto grande */
+
+  --accent: #9a4720; /* 6:1 — terracota oscurecida para texto */
+  --accent-strong: var(--brand-terracota); /* 4.6:1 — texto ≥18px o UI */
+  --accent-strong-hover: #9a4720;
+  --accent-soft: #b2552a1a;
+  --on-accent-strong: var(--brand-crema);
+
+  --detail: var(--brand-terracota);
+
+  --shadow-float: 0 8px 22px #3a1f0d33;
+
+  --show-on-dark: 0;
+  --show-on-light: 1;
+
+  color-scheme: light;
+}
+
 :root {
-  /* warm dark canvas — never pure black */
-  --bg: #131211;
-  --bg-elevated: #1a1917;
-  --bg-soft: #201f1c;
-  --bg-transparent: rgba(19, 18, 17, 0.92);
+  --brand-black: #000000;
+  --brand-terracota: #b2552a;
+  --brand-ocre: #d69233;
+  --brand-crema: #fff6e9;
 
-  --border: rgba(244, 240, 232, 0.09);
-  --border-strong: rgba(244, 240, 232, 0.18);
+  // Superficies que son oscuras en ambos temas.
+  --surface-photo: #121110;
+  --header-bg-photo: #12111059;
+  // Los degradados no se pueden animar: el hero apila la capa del tema
+  // oscuro y la del claro y funde entre ellas con --hero-light-layer (0 → 1).
+  --overlay-hero-dark:
+    linear-gradient(180deg, #121110b3 0%, #12111066 40%, #121110f2 100%),
+    linear-gradient(90deg, #12111080 0%, #12111026 45%, #12111080 100%);
+  // Más liviano: la foto respira y solo se oscurece abajo a la izquierda,
+  // donde va el texto (que sigue siendo crema).
+  --overlay-hero-light:
+    linear-gradient(180deg, #12111040 0%, #1211100d 30%, #12111066 55%, #121110a6 75%, #121110c7 100%),
+    linear-gradient(90deg, #12111066 0%, #12111014 55%, #12111000 100%);
+  --theme-fade: 0.45s ease;
+  --gallery-bg: #0a0908f7;
+  --gallery-scrim: #0a090859;
 
-  --text: #f3efe6;
-  --text-muted: #a39d90;
-  --text-faint: #6c675c;
-
-  /* one warm, desaturated accent — used sparingly */
-  --accent: #cf9169;
-  --accent-soft: rgba(207, 145, 105, 0.14);
-
-  --font-serif: 'Spectral', Georgia, serif;
+  --font-display: 'Sora', 'Manrope', system-ui, sans-serif;
   --font-sans: 'Manrope', system-ui, sans-serif;
 
   --radius-sm: 2px;
+  --header-height: 76px;
 
   --max-width-3xl: 720px;
   --max-width-4xl: 900px;
   --max-width-6xl: 1180px;
   --max-width-7xl: 1400px;
+
+  color-scheme: light dark;
+
+  // Default (también sin JS): oscuro, la identidad histórica de la web.
+  @include dark-tokens;
+  --hero-light-layer: 0;
+  --hero-photo-filter: grayscale(0.55) brightness(0.55) contrast(1.05);
 }
+
+[data-theme='light'] {
+  @include light-tokens;
+  --hero-light-layer: 1;
+  --hero-photo-filter: grayscale(0.3) brightness(0.82) contrast(1.03);
+}
+
+// `color` se hereda ya resuelto desde body: hay que volver a fijarlo para que
+// el texto de estas superficies tome el --text oscuro.
+.theme-dark {
+  @include dark-tokens;
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --theme-fade: 0s;
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
 
 * {
   box-sizing: border-box;
@@ -60,9 +168,18 @@ a {
   color: inherit;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
 ::selection {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--brand-terracota);
+  color: var(--brand-crema);
+}
+
+html {
+  scrollbar-color: var(--border-strong) var(--bg);
 }
 
 ::-webkit-scrollbar {
@@ -77,11 +194,127 @@ a {
   background: var(--border-strong);
 }
 
+// Fundido de colores solo mientras se cambia de tema (clase temporal que
+// agrega useTheme y saca después de --theme-fade); nunca en la carga inicial.
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color var(--theme-fade),
+    color var(--theme-fade),
+    border-color var(--theme-fade),
+    box-shadow var(--theme-fade),
+    opacity var(--theme-fade),
+    filter var(--theme-fade);
+}
+
+/* ==========================================================================
+   Logo según la superficie (sin parpadeo: lo decide el CSS)
+   ========================================================================== */
+
+// Las dos variantes se apilan en la misma celda y se funden por opacidad, así
+// el cambio de tema (o el header al salir del hero) no salta de golpe.
+.logo-swap {
+  display: inline-grid;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.logo-on-dark,
+.logo-on-light {
+  transition: opacity var(--theme-fade);
+}
+
+.logo-on-dark {
+  opacity: var(--show-on-dark);
+}
+
+.logo-on-light {
+  opacity: var(--show-on-light);
+}
+
+/* ==========================================================================
+   Tipografía compartida
+   ========================================================================== */
+
+// Eyebrow: evoca la bajada del logo. El marcador es el paralelogramo ocre
+// del isotipo, con su mismo corte diagonal (≈34°, sube hacia la derecha).
 .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--text-subtle);
+
+  &::before {
+    content: '';
+    flex-shrink: 0;
+    width: 8px;
+    height: 13px;
+    background: var(--detail);
+    clip-path: polygon(0 41%, 100% 0, 100% 59%, 0 100%);
+  }
+
+  &--plain::before {
+    content: none;
+  }
+}
+
+// Palabra destacada en títulos ("estándar", "precisión", "próxima obra"):
+// sin itálica ni subrayado, solo en el color de acento.
+.accent-word {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Botón de acción (CTA)
+   ========================================================================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--accent-strong);
+  color: var(--on-accent-strong);
+  border: none;
+  border-radius: 0;
+  padding: 16px 28px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &__arrow {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--accent-strong-hover);
+
+    .btn-primary__arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary__arrow {
+    transition: none;
+  }
 }
