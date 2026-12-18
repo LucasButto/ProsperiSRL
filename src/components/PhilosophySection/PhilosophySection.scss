@@ -9,22 +9,63 @@
   &__container {
     max-width: var(--max-width-4xl);
     margin: 0 auto;
+
+    @media (min-width: 1024px) {
+      max-width: var(--max-width-6xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+      gap: 96px;
+      align-items: center;
+    }
+  }
+
+  &__body {
+    min-width: 0;
+  }
+
+  // Arco del isotipo: radio completo arriba, base recta. Detrás, el contorno
+  // terracota desplazado arriba/derecha evoca el segundo arco del logo.
+  &__arch {
+    display: none;
+
+    @media (min-width: 1024px) {
+      display: block;
+      position: relative;
+      margin: 24px 24px 0 0;
+      aspect-ratio: 3 / 4.2;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translate(24px, -24px);
+        border: 2px solid var(--brand-terracota);
+        border-bottom: none;
+        border-radius: 9999px 9999px 0 0;
+        pointer-events: none;
+      }
+    }
+  }
+
+  &__arch-img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 9999px 9999px 0 0;
+    background: var(--bg-elevated);
+    filter: grayscale(0.15) contrast(1.02);
   }
 
   &__lead {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-weight: 300;
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-    line-height: 1.55;
-    letter-spacing: -0.005em;
+    font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
     color: var(--text);
-    margin: 20px 0 0;
-    max-width: 42ch;
-
-    em {
-      font-style: italic;
-      color: var(--accent);
-    }
+    margin: 0;
+    max-width: 40ch;
   }
 
   &__text {
