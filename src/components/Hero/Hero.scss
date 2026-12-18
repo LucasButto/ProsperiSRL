@@ -34,6 +34,26 @@
   overflow: hidden;
   padding: 0 24px 96px;
 
+  // En mobile el contenido va centrado en ambos ejes; el padding superior
+  // compensa el header fijo y baja el bloque un poco del centro óptico.
+  @media (max-width: 639px) {
+    min-height: 100svh;
+    align-items: center;
+    justify-content: center;
+    padding: 136px 24px 24px;
+    text-align: center;
+
+    // El texto centrado cae sobre la pared clara: se oscurece esa franja.
+    --overlay-hero-light: linear-gradient(
+      180deg,
+      #12111040 0%,
+      #12111033 22%,
+      #12111080 40%,
+      #12111080 62%,
+      #121110b3 100%
+    );
+  }
+
   @media (min-width: 1024px) {
     padding: 0 48px 120px;
   }
@@ -108,6 +128,10 @@
 
   &__logo-wrap {
     margin: 0 0 36px;
+
+    @media (max-width: 639px) {
+      margin-bottom: 22px;
+    }
   }
 
   // Horizontal con bajada en desktop; en mobile el <picture> sirve la
@@ -115,6 +139,10 @@
   &__logo {
     width: min(78vw, 320px);
     height: auto;
+
+    @media (max-width: 639px) {
+      margin-inline: auto;
+    }
 
     @media (min-width: 640px) {
       width: clamp(380px, 46vw, 620px);
@@ -129,10 +157,73 @@
     letter-spacing: -0.025em;
     margin: 0;
     max-width: 17ch;
+
+    @media (max-width: 639px) {
+      margin-inline: auto;
+      font-size: 1.6rem;
+      text-wrap: balance;
+    }
   }
 
   &__cta-wrap {
     margin-top: 40px;
+
+    @media (max-width: 639px) {
+      margin-top: 20px;
+    }
+  }
+
+  // En mobile el CTA pierde el bloque: texto subrayado y flecha hacia abajo.
+  &__cta.btn-primary {
+    @media (max-width: 639px) {
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px 12px;
+      background: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: normal;
+
+      &:hover:not(:disabled) {
+        background: none;
+      }
+
+      .btn-primary__arrow {
+        display: none;
+      }
+    }
+  }
+
+  &__cta-label {
+    @media (max-width: 639px) {
+      padding-bottom: 5px;
+      border-bottom: 1px solid color-mix(in srgb, currentColor 60%, transparent);
+      transition: border-color 0.2s ease;
+
+      .hero__cta:active & {
+        border-color: currentColor;
+      }
+    }
+  }
+
+  &__cta-down {
+    display: none;
+
+    @media (max-width: 639px) {
+      display: block;
+    }
+
+    svg {
+      display: block;
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
   }
 
   &__scroll {

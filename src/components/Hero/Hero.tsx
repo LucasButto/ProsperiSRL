@@ -76,8 +76,13 @@ function Hero() {
             className="btn-primary hero__cta"
             onClick={() => scrollToSection("proyectos")}
           >
-            Ver proyectos
+            <span className="hero__cta-label">Ver proyectos</span>
             <span className="btn-primary__arrow" aria-hidden="true">→</span>
+            <span className="hero__cta-down" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 18 18">
+                <path d="M9 2v14M3.5 10.5 9 16l5.5-5.5" />
+              </svg>
+            </span>
           </button>
         </motion.div>
       </div>
