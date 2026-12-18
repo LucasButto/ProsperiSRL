@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { scrollToSection } from "../../utils/scrollTo";
+import ThemeToggle from "../ThemeToggle/ThemeToggle";
 import "./Header.scss";
 
 const NAV_LINKS = [
@@ -10,8 +11,29 @@ const NAV_LINKS = [
   { id: "contacto", label: "Contacto" },
 ];
 
+// Mientras el header está sobre la foto del hero se ve oscuro en ambos temas;
+// al pasarla toma los colores del tema activo.
+function useOverHero() {
+  const [overHero, setOverHero] = useState(true);
+
+  useEffect(() => {
+    const hero = document.getElementById("home");
+    if (!hero) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setOverHero(entry.isIntersecting),
+      { rootMargin: "-76px 0px 0px 0px", threshold: 0 }
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+
+  return overHero;
+}
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const overHero = useOverHero();
+  const onPhoto = overHero && !menuOpen;
 
   const handleNavigate = (id: string) => {
     scrollToSection(id);
@@ -20,43 +42,57 @@ function Header() {
 
   return (
     <>
-      <header className="header">
+      <header className={`header${onPhoto ? " header--on-photo theme-dark" : ""}`}>
         <div className="header__inner">
           <button
-            className="header__logo-btn"
+            className="header__logo-btn logo-swap"
             onClick={() => handleNavigate("home")}
+            aria-label="PROSPERI — ir al inicio"
           >
             <img
-              src="/assets/Logos/prosperi-logo.webp"
+              src="/assets/Logos/prosperi-horizontal-color-light.webp"
               alt="PROSPERI"
-              width={168}
-              height={25}
-              className="header__logo"
+              width={413}
+              height={80}
+              className="header__logo logo-on-dark"
+            />
+            <img
+              src="/assets/Logos/prosperi-horizontal-color-dark.webp"
+              alt=""
+              aria-hidden="true"
+              width={413}
+              height={80}
+              className="header__logo logo-on-light"
             />
           </button>
 
-          <nav className="header__nav">
-            {NAV_LINKS.map((link) => (
-              <button
-                key={link.id}
-                className="header__nav-link"
-                onClick={() => handleNavigate(link.id)}
-              >
-                {link.label}
-              </button>
-            ))}
-          </nav>
+          <div className="header__actions">
+            <nav className="header__nav">
+              {NAV_LINKS.map((link) => (
+                <button
+                  key={link.id}
+                  className="header__nav-link"
+                  onClick={() => handleNavigate(link.id)}
+                >
+                  {link.label}
+                </button>
+              ))}
+            </nav>
 
-          <button
-            className="header__menu-toggle"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-expanded={menuOpen}
-          >
-            <span className={`header__menu-icon${menuOpen ? " header__menu-icon--open" : ""}`}>
-              <span />
-              <span />
-            </span>
-          </button>
+            <ThemeToggle className="header__theme-toggle" />
+
+            <button
+              className="header__menu-toggle"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+            >
+              <span className={`header__menu-icon${menuOpen ? " header__menu-icon--open" : ""}`}>
+                <span />
+                <span />
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 

@@ -42,7 +42,7 @@
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: var(--bg);
+    background: var(--surface-photo);
   }
 
   // Grade + ken burns live on the shared wrapper so the placeholder and the real
@@ -50,7 +50,8 @@
   &__backdrop-media {
     position: absolute;
     inset: 0;
-    filter: grayscale(0.55) brightness(0.55) contrast(1.05);
+    filter: var(--hero-photo-filter);
+    transition: filter var(--theme-fade);
     animation: hero-kenburns 24s ease-in-out infinite alternate;
   }
 
@@ -79,19 +80,24 @@
   &__backdrop-overlay {
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(
-        180deg,
-        rgba(19, 18, 17, 0.55) 0%,
-        rgba(19, 18, 17, 0.35) 35%,
-        var(--bg) 96%
-      ),
-      linear-gradient(
-        90deg,
-        rgba(19, 18, 17, 0.5) 0%,
-        rgba(19, 18, 17, 0.15) 45%,
-        rgba(19, 18, 17, 0.5) 100%
-      );
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transition: opacity var(--theme-fade);
+    }
+
+    &::before {
+      background: var(--overlay-hero-dark);
+      opacity: calc(1 - var(--hero-light-layer));
+    }
+
+    &::after {
+      background: var(--overlay-hero-light);
+      opacity: var(--hero-light-layer);
+    }
   }
 
   &__content {
@@ -100,66 +106,33 @@
     max-width: var(--max-width-4xl);
   }
 
-  &__logo {
-    width: clamp(280px, 44vw, 620px);
-    height: auto;
-    margin: 4px 0 32px;
-    filter: drop-shadow(2px 4px 6px black);
+  &__logo-wrap {
+    margin: 0 0 36px;
   }
 
-  &__kicker {
-    display: block;
-    margin-bottom: 28px;
-    color: var(--text-muted);
+  // Horizontal con bajada en desktop; en mobile el <picture> sirve la
+  // vertical, que deja la bajada legible a ese ancho.
+  &__logo {
+    width: min(78vw, 320px);
+    height: auto;
+
+    @media (min-width: 640px) {
+      width: clamp(380px, 46vw, 620px);
+    }
   }
 
   &__headline {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-weight: 300;
-    font-size: clamp(2rem, 4.6vw, 3.6rem);
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    font-size: clamp(1.9rem, 4.2vw, 3.3rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
     margin: 0;
-    max-width: 16ch;
-
-    em {
-      font-style: italic;
-      color: var(--accent);
-    }
+    max-width: 17ch;
   }
 
   &__cta-wrap {
     margin-top: 40px;
-  }
-
-  &__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: none;
-    border: none;
-    border-bottom: 1px solid var(--border-strong);
-    color: var(--text);
-    font-size: 15px;
-    letter-spacing: 0.01em;
-    padding: 0 0 8px;
-    cursor: pointer;
-    transition:
-      border-color 0.25s ease,
-      gap 0.25s ease;
-
-    &:hover {
-      border-color: var(--accent);
-      gap: 16px;
-
-      .hero__cta-arrow {
-        color: var(--accent);
-      }
-    }
-  }
-
-  &__cta-arrow {
-    transition: color 0.25s ease;
   }
 
   &__scroll {

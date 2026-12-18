@@ -23,9 +23,19 @@
   }
 
   &__brand {
-    font-family: var(--font-serif);
-    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
+  }
+
+  &__iso {
+    height: 24px;
+    width: auto;
   }
 
   &__meta {
@@ -44,13 +54,13 @@
   &__legal {
     font-size: 12px;
     letter-spacing: 0.01em;
-    color: var(--text-faint);
+    color: var(--text-subtle);
   }
 
   &__credit {
     font-size: 12px;
     letter-spacing: 0.01em;
-    color: var(--text-faint);
+    color: var(--text-subtle);
     text-decoration: none;
     border-bottom: 1px solid transparent;
     transition:
@@ -59,7 +69,7 @@
 
     &:hover {
       color: var(--accent);
-      border-color: var(--accent);
+      border-color: var(--accent-strong);
     }
   }
 
