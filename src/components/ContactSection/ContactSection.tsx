@@ -57,9 +57,8 @@ function ContactSection() {
     <section id="contacto" className="contact">
       <div className="contact__container">
         <div className="contact__intro">
-          <span className="kicker">Contacto</span>
           <h2 className="contact__title">
-            Hablemos de tu <em>próxima obra</em>.
+            Hablemos de tu <em className="accent-word">próxima obra</em>.
           </h2>
         </div>
 
@@ -103,15 +102,15 @@ function ContactSection() {
             </p>
 
             <label className="contact__field">
-              <span className="kicker">Nombre</span>
+              <span className="kicker kicker--plain">Nombre</span>
               <input type="text" name="nombre" required className="contact__input" />
             </label>
             <label className="contact__field">
-              <span className="kicker">Email</span>
+              <span className="kicker kicker--plain">Email</span>
               <input type="email" name="email" required className="contact__input" />
             </label>
             <label className="contact__field">
-              <span className="kicker">Mensaje</span>
+              <span className="kicker kicker--plain">Mensaje</span>
               <textarea
                 name="mensaje"
                 rows={3}
@@ -120,9 +119,13 @@ function ContactSection() {
               />
             </label>
 
-            <button type="submit" className="contact__submit" disabled={status === "sending"}>
+            <button
+              type="submit"
+              className="btn-primary contact__submit"
+              disabled={status === "sending"}
+            >
               {status === "sending" ? "Enviando…" : "Enviar mensaje"}
-              <span className="contact__submit-arrow">→</span>
+              <span className="btn-primary__arrow" aria-hidden="true">→</span>
             </button>
 
             {status === "success" && (

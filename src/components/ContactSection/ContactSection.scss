@@ -1,12 +1,35 @@
 .contact {
+  position: relative;
+  overflow: hidden;
   padding: 100px 24px;
   border-top: 1px solid var(--border);
+
+  // Marca de agua: isotipo monocromo como máscara, teñido con el color de texto
+  // del tema y recortado por el borde derecho de la sección.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 8%;
+    right: -14%;
+    height: 110%;
+    aspect-ratio: 3 / 4;
+    background: var(--text);
+    opacity: 0.035;
+    -webkit-mask: url("/assets/Logos/prosperi-iso-mono.webp") no-repeat right top / contain;
+    mask: url("/assets/Logos/prosperi-iso-mono.webp") no-repeat right top / contain;
+    pointer-events: none;
+
+    @media (min-width: 1024px) {
+      right: -6%;
+    }
+  }
 
   @media (min-width: 1024px) {
     padding: 140px 48px;
   }
 
   &__container {
+    position: relative;
     max-width: var(--max-width-6xl);
     margin: 0 auto;
   }
@@ -16,18 +39,13 @@
   }
 
   &__title {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-weight: 300;
-    font-size: clamp(2.2rem, 5vw, 3.4rem);
-    letter-spacing: -0.01em;
+    font-size: clamp(2rem, 4.4vw, 3.1rem);
+    letter-spacing: -0.025em;
     line-height: 1.15;
-    margin: 20px 0 0;
+    margin: 0;
     max-width: 16ch;
-
-    em {
-      font-style: italic;
-      color: var(--accent);
-    }
   }
 
   &__grid {
@@ -63,7 +81,7 @@
 
     &:hover {
       color: var(--accent);
-      border-color: var(--accent);
+      border-color: var(--accent-strong);
     }
   }
 
@@ -93,15 +111,42 @@
     background: transparent;
     border: none;
     border-bottom: 1px solid var(--border-strong);
+    border-radius: 0;
     padding: 8px 0 12px;
     font-size: 16px;
     font-weight: 300;
     color: var(--text);
-    transition: border-color 0.2s ease;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
 
-    &:focus {
+    &::placeholder {
+      color: var(--text-faint);
+    }
+
+    // La línea de 2px (≥3:1 contra el fondo en ambos temas) es el indicador
+    // de foco; un outline rectangular alrededor de un campo sin caja sobra.
+    &:focus,
+    &:focus-visible {
       outline: none;
-      border-color: var(--accent);
+      border-bottom-color: var(--accent-strong);
+      box-shadow: 0 1px 0 0 var(--accent-strong);
+    }
+
+    // Autofill de Chrome/Safari: forzar los colores del tema.
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover {
+      -webkit-box-shadow: 0 0 0 1000px var(--bg) inset !important;
+      -webkit-text-fill-color: var(--text) !important;
+      caret-color: var(--text);
+      transition: background-color 9999s ease-out;
+    }
+
+    &:-webkit-autofill:focus {
+      -webkit-box-shadow:
+        0 0 0 1000px var(--bg) inset,
+        0 1px 0 0 var(--accent-strong) !important;
+      -webkit-text-fill-color: var(--text) !important;
     }
 
     &--textarea {
@@ -110,45 +155,8 @@
   }
 
   &__submit {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
     align-self: flex-start;
-    background: none;
-    border: none;
-    border-bottom: 1px solid var(--border-strong);
-    color: var(--text);
-    font-size: 15px;
-    padding: 0 0 8px;
     margin-top: 8px;
-    cursor: pointer;
-    transition: border-color 0.2s ease, gap 0.2s ease;
-
-    &:hover {
-      border-color: var(--accent);
-      gap: 16px;
-
-      .contact__submit-arrow {
-        color: var(--accent);
-      }
-    }
-
-    &:disabled {
-      cursor: not-allowed;
-      opacity: 0.5;
-
-      &:hover {
-        gap: 10px;
-
-        .contact__submit-arrow {
-          color: inherit;
-        }
-      }
-    }
-  }
-
-  &__submit-arrow {
-    transition: color 0.2s ease;
   }
 
   &__status {

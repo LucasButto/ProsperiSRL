@@ -11,7 +11,6 @@
   cursor: pointer;
 
   &:focus-visible {
-    outline: 1px solid var(--accent);
     outline-offset: 4px;
   }
 
@@ -20,6 +19,41 @@
     aspect-ratio: 4 / 3;
     overflow: hidden;
     background: var(--bg-elevated);
+
+    // Doble capa del isotipo: barra terracota que entra desde la izquierda y
+    // segmento ocre que entra desde la derecha, separados por el mismo "aire"
+    // que corta el logo. Aparecen en hover/focus.
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      z-index: 1;
+      height: 3px;
+      transform: scaleX(0);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    &::after {
+      left: 0;
+      width: 80%;
+      background: var(--brand-terracota);
+      transform-origin: left;
+    }
+
+    &::before {
+      right: 0;
+      width: 18%;
+      background: var(--brand-ocre);
+      transform-origin: right;
+    }
+  }
+
+  &:hover &__media-frame::before,
+  &:hover &__media-frame::after,
+  &:focus-visible &__media-frame::before,
+  &:focus-visible &__media-frame::after {
+    transform: scaleX(1);
   }
 
   &__skeleton {
@@ -65,10 +99,10 @@
   }
 
   &__titulo {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-weight: 400;
-    font-size: 20px;
-    letter-spacing: -0.01em;
+    font-size: 18px;
+    letter-spacing: -0.015em;
     color: var(--text);
     margin: 0;
     transition: color 0.2s ease;
@@ -80,8 +114,17 @@
 
   &__tipo {
     flex-shrink: 0;
-    font-size: 12px;
-    letter-spacing: 0.02em;
-    color: var(--text-faint);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card__media-frame::before,
+  .card__media-frame::after {
+    transition: none;
   }
 }

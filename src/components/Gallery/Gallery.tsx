@@ -41,7 +41,7 @@ function Gallery({ proyecto, onClose }: GalleryProps) {
 
   return (
     <motion.div
-      className="gallery"
+      className="gallery theme-dark"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.25 }}
@@ -121,7 +121,9 @@ function Gallery({ proyecto, onClose }: GalleryProps) {
       {media.length > 1 && (
         <div className="gallery__footer" onClick={(e) => e.stopPropagation()}>
           <span className="gallery__counter">
-            {String(index + 1).padStart(2, "0")} / {String(media.length).padStart(2, "0")}
+            {String(index + 1).padStart(2, "0")}
+            <span className="gallery__counter-slash"> / </span>
+            {String(media.length).padStart(2, "0")}
           </span>
           <div className="gallery__thumbs">
             {media.map((item, i) => (
